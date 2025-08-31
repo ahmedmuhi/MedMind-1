@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedMind - Blood Test Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>MedMind</h1>
+            <div class="stats" id="stats"></div>
+        </header>
+
+        <section class="uploader">
+            <div class="upload-area" id="dropZone">
+                <p>Drag & drop your PDF blood test report here</p>
+                <p>or</p>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+                <button id="pickFile">Select File</button>
+            </div>
+            <div class="progress-bar" id="progressBar" hidden>
+                <div class="progress" id="progress"></div>
+            </div>
+        </section>
+
+        <section class="results" id="results">
+            <h2>Latest Analysis</h2>
+            <div class="results-container" id="resultsContainer"></div>
+        </section>
+
+        <section class="results" id="sleep">
+            <h2>Sleep</h2>
+            <div class="sleep-card">
+                <div class="row">
+                    <label>Bedtime</label>
+                    <input type="datetime-local" id="sleepStart">
+                </div>
+                <div class="row">
+                    <label>Wake time</label>
+                    <input type="datetime-local" id="sleepEnd">
+                </div>
+                <div class="row">
+                    <label>Quality (1–5)</label>
+                    <input type="number" id="sleepQuality" min="1" max="5" placeholder="3">
+                </div>
+                <div class="row">
+                    <label>Notes</label>
+                    <input type="text" id="sleepNotes" placeholder="Optional notes">
+                </div>
+                <div class="row">
+                    <button id="sleepSubmit">Log Sleep</button>
+                </div>
+            </div>
+            <div class="row" style="margin-bottom:10px;">
+                <button id="sleepCoachBtn">Get Coaching Note</button>
+            </div>
+            <div class="coach" id="sleepCoach"></div>
+            <div class="sleep-chat" id="sleepChat">
+                <div class="chat-log" id="sleepChatLog"></div>
+                <div class="chat-input">
+                    <input type="text" id="sleepChatInput" placeholder="Ask a follow-up..." />
+                    <button id="sleepChatSend">Send</button>
+                </div>
+            </div>
+            <div class="sleep-stats" id="sleepStats"></div>
+            <div class="sleep-history" id="sleepHistory"></div>
+            <canvas id="sleepSpark" width="600" height="80" style="width:100%; height:80px;"></canvas>
+        </section>
+
+        <section class="history" id="history">
+            <div class="history-header">
+                <h2>History</h2>
+                <button id="refreshHistory">Refresh</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </section>
+    </div>
+    
+    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+</body>
+</html>
